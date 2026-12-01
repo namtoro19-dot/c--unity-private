@@ -52,8 +52,6 @@ namespace cau3
         {
             target.TakeDamage(_damage);
         }
-        
-
         static void Main(string[] args)
         {
             Dictionary<int, Character> characters = new Dictionary<int, Character>();
@@ -63,7 +61,16 @@ namespace cau3
             foreach (var character in characters.Values)
             {
                 Console.WriteLine(character.GetInfo());
-                Console.WriteLine($"damage: {character.Attack()}");
+            }
+
+            Character knight = characters[1];
+            Character goblin = characters[2];
+
+            for (int turn = 1; turn <= 2; turn++)
+            {
+                knight.Attack(goblin);
+                Console.WriteLine($"lan danh {turn}: knight danh goblin.");
+                Console.WriteLine(goblin.GetInfo());
             }
 
             Console.Write("nhap id can tim: ");
@@ -73,16 +80,12 @@ namespace cau3
                 {
                     var character = characters[searchId];
                     Console.WriteLine(character.GetInfo());
-                    
-                    
                 }
                 else
                 {
                     Console.WriteLine("none");
                 }
-                
             }
-            characters[]
         }
     }
 }
